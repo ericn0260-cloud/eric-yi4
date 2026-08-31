@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inscription et Paiement</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2196f3, #00c6ff);
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 420px;
+            max-width: 95%;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .champ {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2196f3;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #2196f3;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1976d2;
+        }
+
+        #paiement {
+            display: none;
+        }
+
+        #resultat,
+        #messagePaiement {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .montant {
+            text-align: center;
+            font-size: 20px;
+            color: #2196f3;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .retour {
+            background: #777;
+        }
+
+        .retour:hover {
+            background: #555;
+        }
+
+
+        /* =====================================
+           BOUTON WHATSAPP FLOTTANT
+        ===================================== */
+
+        .whatsapp-button {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            width: 65px;
+            height: 65px;
+
+            background-color: #25D366;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+
+            font-size: 32px;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+
+            z-index: 9999;
+
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+        }
+
+
+        /* =====================================
+           FENÊTRE CHAT
+        ===================================== */
+
+        .chat-box {
+
+            position: fixed;
+
+            right: 25px;
+            bottom: 100px;
+
+            width: 330px;
+
+            background: white;
+
+            border-radius: 15px;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+
+            overflow: hidden;
+
+            display: none;
+
+            z-index: 9998;
+        }
+
+        .chat-header {
+
+            background: #25D366;
+
+            color: white;
+
+            padding: 15px;
+
+            font-weight: bold;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .chat-close {
+
+            cursor: pointer;
+
+            font-size: 20px;
+        }
+
+        .chat-content {
+
+            padding: 15px;
+        }
+
+        .chat-content textarea {
+
+            width: 100%;
+
+            min-height: 100px;
+
+            margin-bottom: 10px;
+        }
+
+        .whatsapp-send {
+
+            background: #25D366;
+        }
+
+        .whatsapp-send:hover {
+
+            background: #1ebe5d;
+        }
+
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 500px) {
+
+            .chat-box {
+
+                right: 10px;
+
+                bottom: 90px;
+
+                width: calc(100% - 20px);
+            }
+
+            .whatsapp-button {
+
+                right: 15px;
+
+                bottom: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- ================================= -->
+    <!-- INSCRIPTION -->
+    <!-- ================================= -->
+
+    <div id="inscription">
+
+        <h1>Créer un compte</h1>
+
+        <form id="formulaire">
+
+            <div class="champ">
+
+                <label for="nom">
+                    Nom
+                </label>
+
+                <input
+                    type="text"
+                    id="nom"
+                    name="nom"
+                    placeholder="Entrez votre nom"
+                    required
+                >
+
+            </div>
+
+
+            <div class="champ">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Entrez votre email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="champ">
+
+                <label for="telephone">
+                    Téléphone
+                </label>
+
+                <input
+                    type="tel"
+                    id="telephone"
+                    name="telephone"
+                    placeholder="Entrez votre téléphone"
+                    required
+                >
+
+            </div>
+
+
+            <div class="champ">
+
+                <label for="motdepasse">
+                    Mot de passe
+                </label>
+
+                <input
+                    type="password"
+                    id="motdepasse"
+                    name="motdepasse"
+                    placeholder="Entrez votre mot de passe"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit">
+
+                S'inscrire
+
+            </button>
+
+        </form>
+
+
+        <p id="resultat"></p>
+
+    </div>
+
+
+
+    <!-- ================================= -->
+    <!-- PAIEMENT -->
+    <!-- ================================= -->
+
+    <div id="paiement">
+
+        <h2>
+            Paiement en ligne
+        </h2>
+
+
+        <p style="text-align:center;">
+
+            Votre inscription a été enregistrée.
+
+        </p>
+
+
+        <div class="montant">
+
+            Montant : 10 000 BIF
+
+        </div>
+
+
+        <form id="paiementFormulaire">
+
+
+            <div class="champ">
+
+                <label for="nomPaiement">
+                    Nom
+                </label>
+
+                <input
+                    type="text"
+                    id="nomPaiement"
+                    required
+                >
+
+            </div>
+
+
+            <div class="champ">
+
+                <label for="emailPaiement">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="emailPaiement"
+                    required
+                >
+
+            </div>
+
+
+            <div class="champ">
+
+                <label for="montant">
+                    Montant
+                </label>
+
+                <input
+                    type="number"
+                    id="montant"
+                    value="10000"
+                    readonly
+                >
+
+            </div>
+
+
+            <button type="submit">
+
+                Payer maintenant
+
+            </button>
+
+
+        </form>
+
+
+        <p id="messagePaiement"></p>
+
+
+        <button
+            type="button"
+            class="retour"
+            id="retourInscription">
+
+            Retour
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================
+     FENÊTRE WHATSAPP
+===================================== -->
+
+<div
+    class="chat-box"
+    id="chatBox"
+>
+
+    <div class="chat-header">
+
+        <span>
+            💬 Assistance WhatsApp
+        </span>
+
+        <span
+            class="chat-close"
+            id="fermerChat"
+        >
+            ×
+        </span>
+
+    </div>
+
+
+    <div class="chat-content">
+
+        <p>
+            Bonjour 👋
+        </p>
+
+        <p>
+            Vous avez une question ?
+            Écrivez-nous sur WhatsApp.
+        </p>
+
+
+        <textarea
+            id="messageWhatsApp"
+            placeholder="Écrivez votre message..."
+        ></textarea>
+
+
+        <button
+            class="whatsapp-send"
+            id="envoyerWhatsApp"
+        >
+
+            💬 Envoyer sur WhatsApp
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================
+     BOUTON WHATSAPP FLOTTANT
+===================================== -->
+
+<div
+    class="whatsapp-button"
+    id="ouvrirChat"
+    title="Nous contacter sur WhatsApp"
+>
+
+    💬
+
+</div>
+
+
+
+<script>
+
+
+/* ==========================================
+   GOOGLE APPS SCRIPT
+========================================== */
+
+const URL_SCRIPT =
+"https://script.google.com/macros/s/AKfycbxMrMpczncDkh6-b5FfMOSbxz11lSkrWuTNjUrSr1s7CUdsYUELTOj5zTlK1ZZOdzWfvA/exec";
+
+
+/* ==========================================
+   FORMULAIRE INSCRIPTION
+========================================== */
+
+document
+.getElementById("formulaire")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+
+    const nom =
+        document.getElementById("nom").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const telephone =
+        document.getElementById("telephone").value;
+
+    const motdepasse =
+        document.getElementById("motdepasse").value;
+
+
+    const donnees = {
+
+        nom: nom,
+
+        email: email,
+
+        telephone: telephone,
+
+        motdepasse: motdepasse
+
+    };
+
+
+    fetch(URL_SCRIPT, {
+
+        method: "POST",
+
+        body: JSON.stringify(donnees)
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+
+        if (data.success) {
+
+
+            document
+            .getElementById("resultat")
+            .style.color = "green";
+
+
+            document
+            .getElementById("resultat")
+            .textContent =
+            "Inscription réussie !";
+
+
+            document
+            .getElementById("nomPaiement")
+            .value = nom;
+
+
+            document
+            .getElementById("emailPaiement")
+            .value = email;
+
+
+            document
+            .getElementById("inscription")
+            .style.display = "none";
+
+
+            document
+            .getElementById("paiement")
+            .style.display = "block";
+
+
+        } else {
+
+
+            document
+            .getElementById("resultat")
+            .style.color = "red";
+
+
+            document
+            .getElementById("resultat")
+            .textContent =
+            "Erreur : " + data.message;
+
+        }
+
+    })
+
+    .catch(error => {
+
+
+        console.error(
+            "Erreur :",
+            error
+        );
+
+
+        document
+        .getElementById("resultat")
+        .style.color = "red";
+
+
+        document
+        .getElementById("resultat")
+        .textContent =
+        "Erreur de connexion au serveur.";
+
+    });
+
+});
+
+
+
+/* ==========================================
+   PAIEMENT
+========================================== */
+
+document
+.getElementById("paiementFormulaire")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+
+    const nom =
+        document.getElementById("nomPaiement").value;
+
+    const email =
+        document.getElementById("emailPaiement").value;
+
+    const montant =
+        document.getElementById("montant").value;
+
+
+    console.log("Nom :", nom);
+
+    console.log("Email :", email);
+
+    console.log("Montant :", montant);
+
+
+    document
+    .getElementById("messagePaiement")
+    .style.color = "green";
+
+
+    document
+    .getElementById("messagePaiement")
+    .textContent =
+    "Préparation du paiement...";
+
+
+    /*
+       CONNECTER ICI
+       TON VRAI SERVICE DE PAIEMENT
+    */
+
+});
+
+
+
+/* ==========================================
+   RETOUR INSCRIPTION
+========================================== */
+
+document
+.getElementById("retourInscription")
+.addEventListener("click", function() {
+
+
+    document
+    .getElementById("paiement")
+    .style.display = "none";
+
+
+    document
+    .getElementById("inscription")
+    .style.display = "block";
+
+});
+
+
+
+/* ==========================================
+   OUVRIR CHAT WHATSAPP
+========================================== */
+
+document
+.getElementById("ouvrirChat")
+.addEventListener("click", function() {
+
+
+    const chat =
+        document.getElementById("chatBox");
+
+
+    if (chat.style.display === "block") {
+
+        chat.style.display = "none";
+
+    } else {
+
+        chat.style.display = "block";
+
+    }
+
+});
+
+
+
+/* ==========================================
+   FERMER CHAT
+========================================== */
+
+document
+.getElementById("fermerChat")
+.addEventListener("click", function() {
+
+    document
+    .getElementById("chatBox")
+    .style.display = "none";
+
+});
+
+
+
+/* ==========================================
+   ENVOYER MESSAGE WHATSAPP
+========================================== */
+
+document
+.getElementById("envoyerWhatsApp")
+.addEventListener("click", function() {
+
+
+    const message =
+        document
+        .getElementById("messageWhatsApp")
+        .value
+        .trim();
+
+
+    if (message === "") {
+
+        alert(
+            "Veuillez écrire votre message."
+        );
+
+        return;
+
+    }
+
+
+    /*
+       Numéro WhatsApp Burundi
+       Format international :
+       +257 69448331
+
+       Pour WhatsApp :
+       25769448331
+    */
+
+    const numeroWhatsApp =
+        "25769448331";
+
+
+    const messageEncode =
+        encodeURIComponent(message);
+
+
+    const urlWhatsApp =
+        "https://wa.me/" +
+        numeroWhatsApp +
+        "?text=" +
+        messageEncode;
+
+
+    window.open(
+        urlWhatsApp,
+        "_blank"
+    );
+
+});
+
+</script>
+
+
+</body>
+</html>
